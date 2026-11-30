@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "pose2kinematics: lower-limb joint angles and gait metrics from 3D pose"
+message: If you use this software, please cite it and the CMU Graphics Lab Motion Capture Database.
+type: software
+authors:
+  - family-names: Liu
+    given-names: Zijun
+license: MIT
+version: 0.1.0

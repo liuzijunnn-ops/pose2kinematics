@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+
+# Build artifacts (regenerable)
+dist/
+build/
+.coverage
+htmlcov/
+
+# Dataset (download with: p2k download)
+data/raw/
+data/processed/
+*.zip
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/

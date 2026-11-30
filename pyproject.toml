@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pose2kinematics"
+version = "0.1.0"
+description = "Extract lower-limb joint angles and spatiotemporal gait metrics from public 3D pose / mocap trajectories for movement assessment."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Zijun Liu" }]
+requires-python = ">=3.10"
+keywords = [
+    "gait",
+    "kinematics",
+    "joint-angles",
+    "motion-capture",
+    "biomechanics",
+    "movement-assessment",
+    "sports-science",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+p2k = "pose2kinematics.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/liuzijunnn-ops/pose2kinematics"
+Dataset = "https://mocap.cs.cmu.edu/"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
