@@ -8,6 +8,20 @@ The evaluation below was produced by the commands in [Reproduce](#reproduce) on 
   <img src="figures/gait_cycle_angles.png" alt="Mean ± SD sagittal hip, knee, and ankle angles versus percent gait cycle for comfortable walking" width="900">
 </p>
 
+## Quick start
+
+```bash
+git clone https://github.com/liuzijunnn-ops/pose2kinematics.git
+cd pose2kinematics
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+p2k demo                    # bundled synthetic walk; also: python -m pose2kinematics demo
+pytest
+```
+
+The demo is a smoke test with known stride parameters, not the CMU evaluation below. GitHub Actions runs `pytest` and `p2k demo` on Python 3.10 and 3.12. Full reproduction is in [Reproduce](#reproduce).
+
 ## Problem
 
 Sports-science and clinical movement assessment routinely need the same two families of numbers: sagittal hip, knee, and ankle flexion–extension, and the spatiotemporal descriptors of a stride (time, length, cadence, speed, stance and swing). Optical motion capture and 3D pose estimation can both provide joint-centre trajectories, but turning those trajectories into *repeatable, documented* kinematics is easy to get slightly wrong — filter cutoffs, sign conventions, and gait-event rules all move the numbers.
@@ -144,13 +158,7 @@ Please cite the database together with this software if you use the evaluation.
 
 Python 3.10 or newer is required.
 
-```bash
-git clone https://github.com/liuzijunnn-ops/pose2kinematics.git
-cd pose2kinematics
-python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -e .
-```
+See [Quick start](#quick-start) for a complete install, including the development extra needed for `pytest`.
 
 ## Reproduce
 
@@ -196,7 +204,8 @@ src/pose2kinematics/
   plots.py             # figure writers
   synthetic.py         # known-geometry walker for the demo and tests
   cli.py               # p2k download | evaluate | run | demo
-tests/                 # known 90° poses, synthetic gait, filter, and FK
+tests/                 # known 90° poses, synthetic gait, filter, FK, and CLI demo
+.github/workflows/     # pytest + demo on Python 3.10 and 3.12
 data/examples/         # bundled synthetic walk for `p2k demo`
 figures/               # gait-cycle curves, condition bars, symmetry, sensitivity
 results/               # CSV tables and summary.md from the evaluation in this README
@@ -220,7 +229,7 @@ The **code** in this repository, and the bundled synthetic example, are [MIT](LI
 
 ## 中文简介
 
-本仓库从公开的三维关节轨迹中计算下肢矢状面髋、膝、踝关节角，以及步幅时间、步幅长度、步频、速度和支撑相比例，用于运动科学或临床步态评估，而不是做动画重定向。评估数据来自 CMU Graphics Lab 动作捕捉库中 6 名被试、31 次直线行走或跑步试验；仓库不包含原始动作文件，需按数据库条款自行下载。
+本仓库从公开的三维关节轨迹中计算下肢矢状面髋、膝、踝关节角，以及步幅时间、步幅长度、步频、速度和支撑相比例，用于运动科学或临床步态评估，而不是做动画重定向。评估数据来自 CMU Graphics Lab 动作捕捉库中 6 名被试、31 次直线行走或跑步试验；仓库不包含原始动作文件，需按数据库条款自行下载。安装后可先运行 `p2k demo`，使用仓库内的合成行走轨迹，不下载 CMU 数据。
 
 方法是：先把 ASF/AMC 做正向运动学得到以米为单位的关节中心，再用 6 Hz、四阶零相位 Butterworth 滤波，由节段向量计算关节角，并用 Zeni 等（2008）的足部前后位置极值检测着地和离地。这些试验没有测力台参考，事件时间只能当作运动学估计。
 

@@ -13,10 +13,10 @@ from pathlib import Path
 
 from pose2kinematics.asf_amc import load_asf_amc
 from pose2kinematics.constants import CMU_BASE_URL, TRIALS, TrialSpec
-from pose2kinematics.synthetic import read_synthetic_csv
+from pose2kinematics.synthetic import generate_synthetic_walk, read_synthetic_csv
 
 USER_AGENT = (
-    "pose2kinematics/0.1 (research; +https://github.com/liuzijunnn-ops/pose2kinematics)"
+    "pose2kinematics/0.1.1 (research; +https://github.com/liuzijunnn-ops/pose2kinematics)"
 )
 
 
@@ -28,7 +28,16 @@ def default_data_dir() -> Path:
 
 
 def default_example_path() -> Path:
-    return Path(__file__).resolve().parents[2] / "data" / "examples" / "synthetic_walk.csv"
+    """Locate the bundled synthetic walk after an editable or in-tree install."""
+    relative = Path("data") / "examples" / "synthetic_walk.csv"
+    candidates = [
+        Path(__file__).resolve().parents[2] / relative,
+        Path.cwd() / relative,
+    ]
+    for path in candidates:
+        if path.is_file():
+            return path
+    return candidates[0]
 
 
 def trial_paths(data_dir: Path, spec: TrialSpec) -> tuple[Path, Path]:
@@ -152,8 +161,14 @@ def iter_trials(data_dir: Path) -> list[Trial]:
 
 
 def load_example(path: Path | None = None) -> tuple[dict, float]:
-    """Load the bundled synthetic walking CSV (no download)."""
-    path = path if path is not None else default_example_path()
-    if not Path(path).is_file():
-        raise FileNotFoundError(f"Example file not found: {path}")
-    return read_synthetic_csv(Path(path))
+    """Load the bundled synthetic walking CSV, or generate it if the file is absent."""
+    if path is not None:
+        resolved = Path(path)
+        if not resolved.is_file():
+            raise FileNotFoundError(f"Example file not found: {resolved}")
+        return read_synthetic_csv(resolved)
+    resolved = default_example_path()
+    if resolved.is_file():
+        return read_synthetic_csv(resolved)
+    positions, truth = generate_synthetic_walk()
+    return positions, truth.fs
